@@ -43,7 +43,7 @@ export async function getSitePhotos(): Promise<Record<string, WebPhoto>> {
   return Object.fromEntries(rows.map(({ shot, ...photo }) => [shot, photo]));
 }
 
-export type GalleryPhoto = WebPhoto & { id: string; caption: string | null };
+export type GalleryPhoto = WebPhoto & { id: string; caption: string | null; category: "nails" | "extensions" | null };
 export type BeforeAfterPair = GalleryPhoto & { before: Pick<WebPhoto, "url" | "width" | "height"> };
 
 export const beforeImages = alias(images, "before_images");
@@ -59,6 +59,7 @@ export async function getGallery(): Promise<{ photos: GalleryPhoto[]; pairs: Bef
       id: galleryItems.id,
       kind: galleryItems.kind,
       caption: galleryItems.caption,
+      category: galleryItems.category,
       alt: galleryItems.alt,
       focus: galleryItems.focus,
       url: images.url,

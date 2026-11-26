@@ -1,5 +1,6 @@
 import type { Metadata, Route } from "next";
 import { PlacementPrices } from "@/components/extensions/placement-prices";
+import { CategoryBeforeAfter } from "@/components/media/category-before-after";
 import { PageOpening } from "@/components/page/page-opening";
 import { PageSection, SectionTitle, SplitSection } from "@/components/page/page-section";
 import { PhotoClosing } from "@/components/page/photo-closing";
@@ -28,8 +29,9 @@ const careTips = [
  * Teksten uit docs/bron (Extensions en Extensions tarieven en verzorging);
  * prijzen uit de database. Foto's zijn optioneel: de pagina klopt ook zonder.
  * Opbouw: een opening in brons met de salonfoto (S01), net als de afsluiter;
- * daartussen om en om crème en ivoor met de foto afwisselend rechts en links. Alle lopende tekst in
- * text-lede.
+ * daartussen om en om crème en ivoor met de foto afwisselend rechts en links. Bij
+ * het consult en de verzorging staat een voor en na (de eerste twee paren met
+ * soort Extensions uit het beheer). Alle lopende tekst in text-lede.
  */
 export default async function ExtensionsPage() {
   const [placement, refresh] = await Promise.all([
@@ -58,8 +60,7 @@ export default async function ExtensionsPage() {
       <SplitSection
         id="consult"
         labelledBy="consult-titel"
-        shot="J03"
-        subject="Jessie in gesprek met een klant tijdens het consult"
+        media={<CategoryBeforeAfter category="extensions" position={0} subject="Extensions: voor en na van een klant" />}
       >
         <SectionTitle id="consult-titel">We beginnen met een gratis consult</SectionTitle>
         <p className="mt-8 max-w-measure text-lede">
@@ -145,9 +146,7 @@ export default async function ExtensionsPage() {
         id="verzorging"
         labelledBy="verzorging-titel"
         tone="ivory"
-        shot="M05"
-        subject="Borstel, satijnen kussensloop of bonnet"
-        square
+        media={<CategoryBeforeAfter category="extensions" position={1} subject="Extensions: voor en na van een klant" />}
       >
         <SectionTitle id="verzorging-titel">Zo verzorg je jouw extensions thuis</SectionTitle>
         <ul className="mt-8 grid max-w-measure gap-4 text-lede">

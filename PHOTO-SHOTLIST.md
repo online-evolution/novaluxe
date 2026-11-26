@@ -20,7 +20,7 @@ Foto's plaatsen gaat in het beheer onder **Foto's**: per shot-ID bij "Vaste plek
 |---|---|---|
 | J01 | Portret van Jessie in de salon, rustig, natuurlijk, kijkt in de camera | Over Jessie, homepage |
 | J02 | Jessie aan het werk, half van opzij, geconcentreerd | Homepage "Alle aandacht voor jou" |
-| J03 | Jessie in gesprek met een klant (klant van achteren of onherkenbaar) | Gratis consult, extensions |
+| J03 | Jessie in gesprek met een klant (klant van achteren of onherkenbaar) | Gratis consult, extensions (sinds 2026-11-26 staat daar een voor en na, deze foto is niet meer nodig) |
 | J04 | Portret van dichtbij, ruim gecropt, ook bruikbaar als smalle staande uitsnede | Contact, footer |
 
 ## Werkmomenten (W)
@@ -67,4 +67,4 @@ Foto's plaatsen gaat in het beheer onder **Foto's**: per shot-ID bij "Vaste plek
 | M02 | Ringetjes en het gereedschap voor extensions | Invisible techniek |
 | M03 | Gellak- of kleurenwand, flesjes | Nagels |
 | M04 | Nagelriemolie en verzorgingsproducten | Onderhoud en nazorg |
-| M05 | Borstel, satijnen kussensloop of bonnet | Extensions, verzorging thuis |
+| M05 | Borstel, satijnen kussensloop of bonnet | Extensions, verzorging thuis (sinds 2026-11-26 staat daar een voor en na, deze foto is niet meer nodig) |
