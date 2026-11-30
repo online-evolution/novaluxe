@@ -31,7 +31,7 @@ import { decryptSecret, encryptSecret } from "./secret";
  *
  * Wanneer: na elke wijziging in het beheer, als de laatste ronde ouder is dan
  * een paar minuten wanneer iemand reserveert of het beheer opent (`after`),
- * en elk kwartier via de vaste taak van Vercel (`/api/cron/agenda`).
+ * en elk uur via de vaste taak van Vercel (`/api/cron/agenda`).
  */
 
 const serverUrl = "https://caldav.icloud.com";
