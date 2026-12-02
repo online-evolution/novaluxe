@@ -5,12 +5,14 @@ import { PageOpening } from "@/components/page/page-opening";
 import { site } from "@/config/site";
 import { getCatalog } from "@/server/catalog";
 import { getSettings } from "@/server/settings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Afspraak aanvragen",
   description:
     "Vraag een afspraak aan bij NovaLuxe in Kijkduin: kies nagels of extensions, je behandeling en een datum en tijd die jou uitkomen.",
-};
+  path: "/reserveren",
+});
 
 /*
  * Teksten uit docs/bron (Reserveren). De keuze voor "Afspraak aanvragen" in

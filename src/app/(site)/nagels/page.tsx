@@ -8,12 +8,14 @@ import { site } from "@/config/site";
 import type { CatalogTreatment } from "@/domain/catalog";
 import { priceRows, setRefillRows, type PriceRow } from "@/domain/pricing";
 import { getCatalog } from "@/server/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Nagels in Kijkduin",
+export const metadata: Metadata = pageMetadata({
+  title: "Nagels in Kijkduin, Den Haag",
   description:
     "Manicure, gellak, BIAB en acryl in Kijkduin, Den Haag. Samen kiezen we een behandeling, vorm en afwerking die passen bij jouw nagels.",
-};
+  path: "/nagels",
+});
 
 const bookingHref: Route = "/reserveren?categorie=nagels";
 

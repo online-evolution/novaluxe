@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/config/site";
+import { sharedOpenGraph } from "@/lib/seo";
 import { bodoni, familjen } from "@/lib/fonts";
 import "./globals.css";
 
@@ -8,6 +9,10 @@ export const metadata: Metadata = {
     default: `${site.name} · Extensions en nagels in ${site.area}`,
     template: `%s · ${site.name}`,
   },
+  description:
+    "Extensions en nagels in Kijkduin, Den Haag. Bij NovaLuxe werkt Jessie met één klant tegelijk: Genius Wefts met een invisible techniek, BIAB, gellak en acryl.",
+  openGraph: sharedOpenGraph,
+  twitter: { card: "summary_large_image" },
   // Basis voor absolute adressen in metadata (canonical, Open Graph).
   metadataBase: new URL(process.env.SITE_URL ?? "https://www.nova-luxe.nl"),
   // Live sinds de koppeling van www.nova-luxe.nl (2026-12-02): productie mag in

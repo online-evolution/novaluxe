@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import { HomeAttention } from "@/components/home/home-attention";
 import { HomeBooking } from "@/components/home/home-booking";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomeJessie } from "@/components/home/home-jessie";
 import { HomeTreatments } from "@/components/home/home-treatments";
 import { HomeWork } from "@/components/home/home-work";
+import { sharedOpenGraph } from "@/lib/seo";
+
+// Titel en beschrijving komen uit de root layout.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { ...sharedOpenGraph, url: "/" },
+};
 
 /*
  * Homepage: opening → Jessie → extensions en nagels → aandacht → werk →

@@ -300,6 +300,13 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
 - De spike staat los van de app in `spike/icloud/` (handleiding en beoordeling: `docs/icloud-spike.md`). CalDAV via tsdav, iCalendar via ical.js; geen eigen XML- of ICS-trucs. Herhalingen rollen we zelf uit, zodat we niet afhangen van server-uitrol door iCloud.
 - Schrijven gebeurt altijd met If-Match (ETag). Een verouderde ETag moet geweigerd worden (412); zo wordt niets stil overschreven.
 
+## SEO (Fase 16)
+
+- **Metadata per pagina** via `pageMetadata()` (src/lib/seo.ts): eigen titel, beschrijving, canonieke URL en Open Graph. Titels in gewone taal met plaats: "Extensions in Kijkduin, Den Haag", "Nagels in Kijkduin, Den Haag". Geen opsomming van zoekwoorden.
+- **Deelafbeelding per pagina** (`opengraph-image.tsx`): het logo op ivoor met een foto van die pagina in de boog. Zonder tekst, want de letters van de site zijn niet als TTF beschikbaar. De foto komt van de vaste plekken (E01 extensions, N03 nagels, J01 over Jessie, S03 contact, S01 reserveren, S04 home).
+- **Structured data:** schema.org `BeautySalon` op elke openbare pagina (src/components/site/salon-json-ld.tsx), met adres, telefoon, coördinaten, openingstijden uit het beheer en Instagram/Facebook. Geen prijsklasse, reviews of beoordelingen: die gegevens hebben we niet.
+- **sitemap.xml en robots.txt:** alleen de zes openbare pagina's. Beheer, `/api`, de bevestigingspagina en de plaatsingslinks staan erbuiten. Previews van Vercel: alles dicht.
+
 ## Infrastructuur
 
 - **Vercel-project:** `novaluxe` (`prj_fDPRn3wbSlpEiL78kBJpNWO7vVHw`).

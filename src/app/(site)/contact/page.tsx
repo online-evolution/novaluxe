@@ -8,12 +8,14 @@ import { site } from "@/config/site";
 import { formatRanges, weekdayRows } from "@/domain/hours";
 import { formatLongDate } from "@/lib/time";
 import { getUpcomingExceptions, getWeeklyHours } from "@/server/schedule";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact en adres",
   description:
     "Vragen over extensions of nagels? Bel NovaLuxe op 06 13867266 of stuur een bericht via Instagram. Je vindt de salon aan de Wijndaelerduin 25 in Kijkduin, Den Haag.",
-};
+  path: "/contact",
+});
 
 const fullAddress = `${site.address.street}, ${site.address.postalCode} ${site.address.city}`;
 // Route via Google Maps in een nieuw venster; op de pagina zelf staat de kaart van OpenStreetMap.

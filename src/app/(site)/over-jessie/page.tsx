@@ -4,12 +4,14 @@ import { SectionTitle, SplitSection } from "@/components/page/page-section";
 import { PhotoClosing } from "@/components/page/photo-closing";
 import { bookingHref } from "@/config/navigation";
 import { scriptFont } from "@/lib/fonts";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Over Jessie",
   description:
     "NovaLuxe begon in een klein zijkamertje thuis en groeide uit tot een eigen salon in Kijkduin. Maak kennis met Jessie: nagels, haar en extensions, één klant tegelijk.",
-};
+  path: "/over-jessie",
+});
 
 /*
  * Teksten uit docs/bron (Over ons). Persoonlijk verhaal, geen bedrijfspagina.

@@ -8,12 +8,14 @@ import { BigLink } from "@/components/ui/action";
 import { placementMatrix, priceRows } from "@/domain/pricing";
 import { scriptFont } from "@/lib/fonts";
 import { getTreatment } from "@/server/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Extensions in Kijkduin",
+export const metadata: Metadata = pageMetadata({
+  title: "Extensions in Kijkduin, Den Haag",
   description:
     "Meer lengte en volume met een natuurlijke uitstraling. Genius Wefts met een invisible techniek in Kijkduin, Den Haag. We beginnen altijd met een gratis consult.",
-};
+  path: "/extensions",
+});
 
 const consultHref: Route = "/reserveren?behandeling=gratis-consult";
 
