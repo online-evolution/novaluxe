@@ -8,8 +8,11 @@ export const metadata: Metadata = {
     default: `${site.name} · Extensions en nagels in ${site.area}`,
     template: `%s · ${site.name}`,
   },
-  // TODO(livegang): indexering pas aanzetten bij livegang (zie PROJECT-TODOS.md).
-  robots: { index: false, follow: false },
+  // Basis voor absolute adressen in metadata (canonical, Open Graph).
+  metadataBase: new URL(process.env.SITE_URL ?? "https://www.nova-luxe.nl"),
+  // Live sinds de koppeling van www.nova-luxe.nl (2026-12-02): productie mag in
+  // Google, previews van Vercel niet. Beheer en bevestigingspagina's zetten zelf noindex.
+  robots: process.env.VERCEL_ENV === "production" ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

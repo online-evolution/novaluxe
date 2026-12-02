@@ -4,7 +4,18 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     // De pagina heette eerst Over ons; oude links en zoekresultaten blijven werken.
-    return [{ source: "/over-ons", destination: "/over-jessie", permanent: true }];
+    return [
+      { source: "/over-ons", destination: "/over-jessie", permanent: true },
+      // Het oude Vercel-adres stuurt door naar het domein, zodat er één adres in
+      // Google komt en oude links (ook in mails) blijven werken. /api niet: daar
+      // komt de vaste taak van Vercel binnen.
+      {
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host", value: "novaluxe-seven.vercel.app" }],
+        destination: "https://www.nova-luxe.nl/:path",
+        permanent: true,
+      },
+    ];
   },
   typedRoutes: true,
   cacheComponents: true,
