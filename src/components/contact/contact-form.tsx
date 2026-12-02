@@ -23,6 +23,12 @@ export function ContactForm() {
     if (state.sent) thanks.current?.focus();
   }, [state.sent]);
 
+  // Na een antwoord met fouten: het eerste foute veld in focus, zodat een schermlezer de melding voorleest.
+  useEffect(() => {
+    const first = fieldOrder.find((field) => state.fieldErrors?.[field]);
+    if (first) document.getElementById(fieldIds[first])?.focus();
+  }, [state.fieldErrors]);
+
   if (state.sent) {
     return (
       <p ref={thanks} tabIndex={-1} role="status" className="form-message max-w-measure text-lede outline-none">
@@ -45,10 +51,11 @@ export function ContactForm() {
       noValidate
       className="grid max-w-xl gap-6"
     >
-      <Field id="contact-naam" name="name" label="Naam" autoComplete="name" required error={errors.name} />
+      <p className="text-small text-ink-soft">Velden met een * zijn verplicht.</p>
+      <Field id={fieldIds.name} name="name" label="Naam" autoComplete="name" required error={errors.name} />
       <div className="grid gap-6 sm:grid-cols-2">
         <Field
-          id="contact-email"
+          id={fieldIds.email}
           name="email"
           label="E-mailadres"
           type="email"
@@ -58,7 +65,7 @@ export function ContactForm() {
           error={errors.email}
         />
         <Field
-          id="contact-telefoon"
+          id={fieldIds.phone}
           name="phone"
           label="Telefoonnummer"
           type="tel"
@@ -67,7 +74,7 @@ export function ContactForm() {
           error={errors.phone}
         />
       </div>
-      <Field id="contact-bericht" name="message" label="Je vraag of bericht" multiline required error={errors.message} />
+      <Field id={fieldIds.message} name="message" label="Je vraag of bericht" multiline required error={errors.message} />
 
       {/* Verborgen voor mensen; alleen bots vullen dit in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -89,6 +96,14 @@ export function ContactForm() {
     </form>
   );
 }
+
+const fieldOrder: ContactField[] = ["name", "email", "phone", "message"];
+const fieldIds: Record<ContactField, string> = {
+  name: "contact-naam",
+  email: "contact-email",
+  phone: "contact-telefoon",
+  message: "contact-bericht",
+};
 
 function Field({
   id,

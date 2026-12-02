@@ -1,5 +1,5 @@
 import { SitePhoto } from "@/components/media/site-photo";
-import { BronzeBackdrop } from "./bronze-backdrop";
+import { BronzeBackdrop, onBronze } from "./bronze-backdrop";
 
 /**
  * Opening van een pagina: gecentreerd op ivoor, zoals de homepage. Met een
@@ -25,7 +25,7 @@ export function PageOpening({
     return (
       <section
         aria-labelledby={id}
-        className="relative isolate overflow-hidden px-gutter py-[clamp(5rem,12vw,9rem)] text-center text-cream"
+        className={`relative isolate overflow-hidden px-gutter py-[clamp(5rem,12vw,9rem)] text-center text-cream ${onBronze}`}
       >
         <BronzeBackdrop shot={backdrop} sizes="100vw" />
         <h1 id={id} className="mx-auto max-w-[16em] text-display-m font-semibold text-balance">

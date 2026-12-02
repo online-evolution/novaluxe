@@ -161,7 +161,7 @@ export default async function ExtensionsPage() {
             </li>
           ))}
         </ul>
-        <aside aria-labelledby="zwemmen-titel" className="mt-14 max-w-measure">
+        <section aria-labelledby="zwemmen-titel" className="mt-14 max-w-measure">
           <h3 id="zwemmen-titel" className="text-display-s font-semibold">
             Zwemmen en zon
           </h3>
@@ -170,7 +170,7 @@ export default async function ExtensionsPage() {
             gebruik geschikte bescherming en spoel het daarna direct goed uit. Voorkom vooral bij blonde extensions
             contact met zonnebrandcrème, omdat dit verkleuring kan veroorzaken.
           </p>
-        </aside>
+        </section>
       </SplitSection>
 
       <PhotoClosing

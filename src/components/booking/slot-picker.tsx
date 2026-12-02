@@ -52,12 +52,12 @@ export function SlotPicker({
               Vorige maand
             </button>
             <button type="button" disabled={monthIndex >= months.length - 1} onClick={() => setMonthIndex((i) => i + 1)} className="underline underline-offset-4 disabled:no-underline disabled:opacity-40">
-              Volgende
+              Volgende maand
             </button>
           </div>
         </div>
         {month && (
-          <div aria-label={`Kalender ${month.label}`} className="figures mt-4 grid grid-cols-7 gap-1 text-center text-small">
+          <div role="group" aria-label={`Kalender ${month.label}`} className="figures mt-4 grid grid-cols-7 gap-1 text-center text-small">
             {weekdayHeads.map((head) => (
               <span key={head} aria-hidden="true" className="pb-1 text-ink-soft">{head}</span>
             ))}

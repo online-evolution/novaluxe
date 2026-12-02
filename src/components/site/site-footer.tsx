@@ -123,6 +123,7 @@ export async function SiteFooter() {
               className="underline underline-offset-4 transition-colors duration-(--duration-quick) hover:text-gold"
             >
               {site.maker.name}
+              <span className="sr-only"> (opent in een nieuw venster)</span>
             </a>
           </p>
         </div>

@@ -43,7 +43,7 @@ export default async function BookingPage() {
           </Suspense>
         </div>
 
-        <aside aria-labelledby="hulp" className="mx-auto mt-section-tight max-w-3xl text-center">
+        <section aria-labelledby="hulp" className="mx-auto mt-section-tight max-w-3xl text-center">
           <h2 id="hulp" className="text-display-s font-semibold">
             Hulp nodig bij het kiezen
           </h2>
@@ -54,7 +54,7 @@ export default async function BookingPage() {
             </a>
             . Ik denk graag met je mee.
           </p>
-        </aside>
+        </section>
       </section>
     </>
   );

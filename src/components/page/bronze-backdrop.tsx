@@ -7,6 +7,13 @@ import { getSitePhotos } from "@/server/photos";
  * schuift. Hoort in een ouder met `relative isolate overflow-hidden`. Zonder
  * foto blijft het brons.
  */
+/**
+ * Voor een blok op brons: een crème focusrand (de bronzen rand valt weg op
+ * brons) en een zachte schaduw achter koppen en tekst, zodat ze ook boven een
+ * lichte plek in de foto goed leesbaar blijven.
+ */
+export const onBronze = "[&_:focus-visible]:outline-cream [&_:is(h1,h2,p)]:[text-shadow:0_1px_16px_rgb(30_20_14/0.55)]";
+
 export async function BronzeBackdrop({ shot, sizes }: { shot: string; sizes: string }) {
   const photo = (await getSitePhotos())[shot];
 

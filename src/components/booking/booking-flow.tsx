@@ -205,7 +205,10 @@ export function BookingFlow({
       errors.phone = "Vul een telefoonnummer in, bijvoorbeeld 06 12345678.";
     }
     setLocalErrors(errors);
-    return Object.keys(errors).length === 0;
+    const first = (["name", "email", "phone"] as const).find((field) => errors[field]);
+    // Na het tekenen van de meldingen: het eerste foute veld in focus, dan hoort een schermlezer de melding.
+    if (first) requestAnimationFrame(() => document.getElementById(first)?.focus());
+    return !first;
   }
 
   function submit() {
@@ -279,6 +282,7 @@ export function BookingFlow({
               <li key={category.key}>
                 <button
                   type="button"
+                  aria-pressed={choice.category === category.key}
                   onClick={() => {
                     if (choice.category !== category.key) {
                       update({ category: category.key, treatmentSlug: null, variantId: null, optionIds: [], nailArt: false, date: null, start: null });
@@ -342,6 +346,7 @@ export function BookingFlow({
                     <li key={item.id}>
                       <button
                         type="button"
+                        aria-pressed={choice.treatmentSlug === item.slug}
                         onClick={() => chooseTreatment(item)}
                         className={choiceClass(choice.treatmentSlug === item.slug)}
                       >
@@ -371,6 +376,7 @@ export function BookingFlow({
             onNext={() => {
               if (choice.nailArt && choice.nailArtDescription.trim().length < 3) {
                 setLocalErrors({ nailArtDescription: "Beschrijf kort welke nail art je wilt." });
+                requestAnimationFrame(() => document.getElementById("nailArtDescription")?.focus());
                 return;
               }
               setLocalErrors({});
@@ -398,13 +404,13 @@ export function BookingFlow({
               gerust bij de opmerkingen.
             </p>
             <Field id="name" label="Naam" error={fieldErrors?.name}>
-              <input id="name" autoComplete="name" value={choice.name} onChange={(e) => update({ name: e.target.value })} aria-invalid={!!fieldErrors?.name} aria-describedby={fieldErrors?.name ? "name-fout" : undefined} className="field-input" />
+              <input id="name" autoComplete="name" value={choice.name} onChange={(e) => update({ name: e.target.value })} aria-required aria-invalid={!!fieldErrors?.name} aria-describedby={fieldErrors?.name ? "name-fout" : undefined} className="field-input" />
             </Field>
             <Field id="email" label="E-mailadres" error={fieldErrors?.email}>
-              <input id="email" type="email" inputMode="email" autoComplete="email" value={choice.email} onChange={(e) => update({ email: e.target.value })} aria-invalid={!!fieldErrors?.email} aria-describedby={fieldErrors?.email ? "email-fout" : undefined} className="field-input" />
+              <input id="email" type="email" inputMode="email" autoComplete="email" value={choice.email} onChange={(e) => update({ email: e.target.value })} aria-required aria-invalid={!!fieldErrors?.email} aria-describedby={fieldErrors?.email ? "email-fout" : undefined} className="field-input" />
             </Field>
             <Field id="phone" label="Telefoonnummer" error={fieldErrors?.phone}>
-              <input id="phone" type="tel" inputMode="tel" autoComplete="tel" value={choice.phone} onChange={(e) => update({ phone: e.target.value })} aria-invalid={!!fieldErrors?.phone} aria-describedby={fieldErrors?.phone ? "phone-fout" : undefined} className="field-input" />
+              <input id="phone" type="tel" inputMode="tel" autoComplete="tel" value={choice.phone} onChange={(e) => update({ phone: e.target.value })} aria-required aria-invalid={!!fieldErrors?.phone} aria-describedby={fieldErrors?.phone ? "phone-fout" : undefined} className="field-input" />
             </Field>
             <Field id="notes" label="Opmerkingen (optioneel)">
               <textarea id="notes" rows={4} maxLength={1000} value={choice.notes} onChange={(e) => update({ notes: e.target.value })} className="field-input" />
@@ -534,7 +540,8 @@ function Summary(props: {
     props.start ? timeOf(props.start) : null,
   ].filter(Boolean);
   return (
-    <p aria-label="Je keuze tot nu toe" className="figures mt-4 bg-ivory px-4 py-3 text-small">
+    <p className="figures mt-4 bg-ivory px-4 py-3 text-small">
+      <span className="sr-only">Je keuze tot nu toe: </span>
       {parts.join(" · ")}
     </p>
   );
@@ -672,15 +679,20 @@ function OptionsStep(props: {
                 placeholder="Bijvoorbeeld: French met twee bloemetjes en gouden details."
                 value={choice.nailArtDescription}
                 onChange={(event) => update({ nailArtDescription: event.target.value })}
+                aria-required
                 aria-invalid={!!props.nailArtError}
-                aria-describedby="nailart-uitleg"
+                aria-describedby={props.nailArtError ? "nailart-uitleg nailart-fout" : "nailart-uitleg"}
                 className="field-input"
               />
               <p id="nailart-uitleg" className="mt-2 text-small text-ink-soft">
                 € 1 per nagel. Ik reserveer {props.nailArtBufferMinutes} minuten extra en bekijk vooraf of je
                 ontwerp in die tijd past.
               </p>
-              {props.nailArtError && <p className="mt-2 text-small text-alert">Let op: {props.nailArtError}</p>}
+              {props.nailArtError && (
+                <p id="nailart-fout" className="mt-2 text-small text-alert">
+                  Let op: {props.nailArtError}
+                </p>
+              )}
             </div>
           )}
         </fieldset>

@@ -148,12 +148,17 @@ html:has(dialog[open]) {
     min-height: 3rem;
     margin-top: 0.5rem;
     padding: 0.75rem 0.875rem;
-    border: var(--border-hair) solid var(--color-line-strong);
+    /* Rand met minstens 3:1 contrast, zodat je het veld ziet (WCAG 1.4.11). */
+    border: var(--border-hair) solid rgb(51 44 37 / 0.6);
     border-radius: var(--radius-hair);
     background-color: var(--color-cream);
     color: var(--color-ink);
     font: inherit;
     transition: border-color var(--duration-quick) var(--ease-soft);
+  }
+
+  .field-input::placeholder {
+    color: var(--color-ink-soft);
   }
 
   .field-input:hover {
@@ -366,9 +371,11 @@ html:has(dialog[open]) {
     transform: translateX(-110%);
   }
 
+  /* Donkere ring met een crème rand eromheen: zichtbaar op ivoor én op brons. */
   .gold-button:focus-visible {
     outline: 2px solid var(--color-ink);
-    outline-offset: 3px;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-cream);
   }
 
   .gold-button:active:not(:disabled) {
@@ -394,6 +401,12 @@ html:has(dialog[open]) {
       background-position: 100% 0;
       box-shadow: 0 14px 30px -12px rgb(160 112 40 / 0.75);
       transform: translateY(-2px);
+    }
+
+    .gold-button:hover:focus-visible {
+      box-shadow:
+        0 0 0 6px var(--color-cream),
+        0 14px 30px -12px rgb(160 112 40 / 0.75);
     }
 
     .gold-button:hover:not(:disabled)::before {

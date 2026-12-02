@@ -1,9 +1,10 @@
 import { SitePhoto } from "@/components/media/site-photo";
+import { onBronze } from "./bronze-backdrop";
 
 const tones = {
   cream: "bg-cream text-ink",
   ivory: "bg-ivory text-ink",
-  bronze: "bg-bronze-deep text-cream",
+  bronze: `bg-bronze-deep text-cream ${onBronze}`,
 };
 
 /**

@@ -172,7 +172,7 @@ export default async function ContactPage() {
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute right-0 bottom-0 bg-cream/85 px-2 py-0.5 text-[0.6875rem] text-ink-soft hover:text-ink"
+          className="absolute right-0 bottom-0 bg-cream/85 px-2 py-1 text-[0.6875rem] text-ink-soft hover:text-ink"
         >
           © OpenStreetMap-bijdragers <span className="sr-only">(opent in een nieuw venster)</span>
         </a>

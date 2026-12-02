@@ -307,6 +307,15 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
 - **Structured data:** schema.org `BeautySalon` op elke openbare pagina (src/components/site/salon-json-ld.tsx), met adres, telefoon, coördinaten, openingstijden uit het beheer en Instagram/Facebook. Geen prijsklasse, reviews of beoordelingen: die gegevens hebben we niet.
 - **sitemap.xml en robots.txt:** alleen de zes openbare pagina's. Beheer, `/api`, de bevestigingspagina en de plaatsingslinks staan erbuiten. Previews van Vercel: alles dicht.
 
+## Toegankelijkheid (Fase 17)
+
+- **Gecontroleerd op 2026-12-02** met axe-core (WCAG 2.2 A/AA en best practices) op alle openbare pagina's, de afspraakwizard, het inlogscherm en alle beheerpagina's: geen meldingen meer. Daarnaast is het tekstcontrast per element gemeten en zijn het toetsenbord, de focus en de foutmeldingen met de hand nagelopen.
+- **Focus:** overal een zichtbare focusrand. De gouden knop krijgt een donkere ring met een crème rand eromheen, zodat hij op ivoor én op brons te zien is. Blokken op brons gebruiken `onBronze` (src/components/page/bronze-backdrop.tsx): een crème focusrand en een zachte schaduw achter de tekst boven de foto.
+- **Formulieren:** elk veld heeft een label. Fouten staan in tekst ("Let op: …"), nooit alleen in kleur, en zijn via `aria-describedby` aan het veld gekoppeld. Na een fout gaat de focus naar het eerste foute veld. Verplichte velden hebben `aria-required`, en het contactformulier legt het sterretje uit. De rand van een invoerveld heeft minstens 3:1 contrast.
+- **Wizard:** de kop van elke nieuwe stap krijgt de focus. Gekozen kaarten, dagen en tijden zijn ook voor schermlezers als gekozen te herkennen (`aria-pressed` of een radioknop).
+- **Beweging:** met "minder beweging" staan de onthulling bij het scrollen, de schuivende salonfoto's en het vanzelf wisselen van voor en na stil. Bij voor en na zet kiezen of op de foto tikken het wisselen ook stil.
+- **Links naar buiten** die in een nieuw venster openen, zeggen dat ook tegen schermlezers.
+
 ## Infrastructuur
 
 - **Vercel-project:** `novaluxe` (`prj_fDPRn3wbSlpEiL78kBJpNWO7vVHw`).
