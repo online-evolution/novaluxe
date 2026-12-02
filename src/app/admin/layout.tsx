@@ -29,7 +29,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
     <div className="flex min-h-dvh flex-col bg-cream">
       <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-line px-gutter py-4">
         <p className="flex items-center gap-3 text-small">
-          <Image src={monogram} alt="NovaLuxe" className="h-9 w-auto" sizes="64px" priority />
+          <Image src={monogram} alt="NovaLuxe" className="h-9 w-auto" sizes="64px" loading="eager" />
           <span className="text-ink-soft">Beheer</span>
         </p>
         <Suspense fallback={null}>

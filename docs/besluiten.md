@@ -316,6 +316,14 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
 - **Beweging:** met "minder beweging" staan de onthulling bij het scrollen, de schuivende salonfoto's en het vanzelf wisselen van voor en na stil. Bij voor en na zet kiezen of op de foto tikken het wisselen ook stil.
 - **Links naar buiten** die in een nieuw venster openen, zeggen dat ook tegen schermlezers.
 
+## Performance (Fase 18)
+
+- **Gemeten op 2026-12-02** op de live site (PageSpeed Insights gaf geen antwoord: de gratis limiet was op). Homepage: grootste beeld na 0,4 s, geen verspringing (CLS 0), JavaScript ±160 kB over de lijn, waarvan het meeste het vaste deel van React en Next is.
+- **Grootste beeld bovenaan (LCP):** de foto in de opening wordt vooraf geladen (`preload`; `priority` is verouderd in Next 16). De bronzen openingen hadden hun salonfoto op "lazy" staan, terwijl die op mobiel het grootste beeld is. Die laadt nu meteen, op kwaliteit 50: op 38% dekking in het brons zie je het verschil niet. Het logo in de kopregel laadt meteen (`loading="eager"`) maar zonder voorladen.
+- **Afbeeldingen:** AVIF waar de browser dat kan, anders WebP. De verkleinde versies blijven 31 dagen in de cache van Vercel (`minimumCacheTTL`). Dat kan veilig, want een vervangen foto krijgt een nieuw adres.
+- **Lettertypen:** de cursieve Familjen Grotesk werd op elke pagina geladen maar nergens gebruikt, en is weg. Allura (de quote van Jessie) wordt niet meer voorgeladen, omdat die quote lager op de pagina staat.
+- **Geen verspringing op /reserveren:** de wizard komt pas in de browser binnen. Zijn plek houdt al de hoogte van de eerste stap aan, zodat "Hulp nodig bij het kiezen" niet meer verschuift.
+
 ## Infrastructuur
 
 - **Vercel-project:** `novaluxe` (`prj_fDPRn3wbSlpEiL78kBJpNWO7vVHw`).

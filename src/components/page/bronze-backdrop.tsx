@@ -14,7 +14,16 @@ import { getSitePhotos } from "@/server/photos";
  */
 export const onBronze = "[&_:focus-visible]:outline-cream [&_:is(h1,h2,p)]:[text-shadow:0_1px_16px_rgb(30_20_14/0.55)]";
 
-export async function BronzeBackdrop({ shot, sizes }: { shot: string; sizes: string }) {
+export async function BronzeBackdrop({
+  shot,
+  sizes,
+  preload = false,
+}: {
+  shot: string;
+  sizes: string;
+  /** In de opening van een pagina is deze foto het grootste beeld (LCP): meteen laden. */
+  preload?: boolean;
+}) {
   const photo = (await getSitePhotos())[shot];
 
   return (
@@ -26,6 +35,9 @@ export async function BronzeBackdrop({ shot, sizes }: { shot: string; sizes: str
           alt=""
           fill
           sizes={sizes}
+          // Op 38% dekking en zwart-wit in het brons valt kwaliteit 50 niet op.
+          quality={50}
+          preload={preload}
           className="cta-foto hero-pan object-cover"
           style={{ objectPosition: focusPosition[photo.focus] }}
         />

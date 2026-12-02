@@ -16,14 +16,15 @@ export async function SitePhoto({
   subject,
   className = "",
   sizes = "(min-width: 1024px) 50vw, 100vw",
-  priority,
+  preload,
   quality,
 }: {
   shot: string;
   subject: string;
   className?: string;
   sizes?: string;
-  priority?: boolean;
+  /** Alleen voor de grootste foto bovenaan de pagina (LCP). */
+  preload?: boolean;
   quality?: 75 | 90;
 }) {
   const photo = (await getSitePhotos())[shot];
@@ -38,7 +39,7 @@ export async function SitePhoto({
         alt={photo.alt ?? subject}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={preload}
         quality={quality}
         className="object-cover"
         style={{ objectPosition: focusPosition[photo.focus] }}

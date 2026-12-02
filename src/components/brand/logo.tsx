@@ -17,7 +17,7 @@ export function LogoLink({ className = "w-36" }: { className?: string }) {
       <Image
         src={fullLogo}
         alt={`${site.name}, naar de homepage`}
-        priority
+        loading="eager"
         className={`h-auto ${className}`}
         sizes="144px"
       />
@@ -29,11 +29,9 @@ export function LogoLink({ className = "w-36" }: { className?: string }) {
 export function LogoFull({
   className = "w-56",
   sizes = "(min-width: 1024px) 280px, 224px",
-  priority,
 }: {
   className?: string;
   sizes?: string;
-  priority?: boolean;
 }) {
-  return <Image src={fullLogo} alt={site.name} className={`h-auto ${className}`} sizes={sizes} priority={priority} />;
+  return <Image src={fullLogo} alt={site.name} className={`h-auto ${className}`} sizes={sizes} />;
 }

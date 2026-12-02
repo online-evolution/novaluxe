@@ -27,7 +27,7 @@ export function PageOpening({
         aria-labelledby={id}
         className={`relative isolate overflow-hidden px-gutter py-[clamp(5rem,12vw,9rem)] text-center text-cream ${onBronze}`}
       >
-        <BronzeBackdrop shot={backdrop} sizes="100vw" />
+        <BronzeBackdrop shot={backdrop} sizes="100vw" preload />
         <h1 id={id} className="mx-auto max-w-[16em] text-display-m font-semibold text-balance">
           {title}
         </h1>
@@ -52,7 +52,7 @@ export function PageOpening({
           subject={subject}
           className="mx-auto aspect-[4/5] w-3/4 max-w-md lg:my-section-tight"
           sizes="(min-width: 1024px) 448px, 75vw"
-          priority
+          preload
         />
       )}
     </section>

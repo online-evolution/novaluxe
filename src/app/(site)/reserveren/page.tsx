@@ -34,7 +34,13 @@ export default async function BookingPage() {
 
       <section aria-label="Afspraak aanvragen" className="bg-ivory px-gutter py-section-tight">
         <div className="booking-card mx-auto max-w-4xl px-5 pt-[clamp(3rem,8vw,5rem)] pb-10 sm:px-10 sm:pb-14 lg:px-16">
-          <Suspense fallback={<p className="mx-auto max-w-3xl text-ink-soft">Even laden…</p>}>
+          {/* De wizard leest de zoekparameters en komt pas in de browser; de hoogte van de eerste stap blijft vrij,
+              zodat de tekst eronder niet verspringt. */}
+          <Suspense
+            fallback={
+              <p className="mx-auto min-h-[29rem] max-w-3xl text-ink-soft sm:min-h-[23rem] xl:min-h-[25rem]">Even laden…</p>
+            }
+          >
             <BookingFlow
               catalog={catalog}
               nailArtBufferMinutes={settings.nailArtDefaultBufferMinutes}

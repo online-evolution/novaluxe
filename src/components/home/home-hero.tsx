@@ -25,7 +25,7 @@ export async function HomeHero() {
             fill
             sizes="120vw"
             quality={90}
-            priority
+            preload
             className="hero-pan object-cover"
             style={{ objectPosition: focusPosition[photo.focus] }}
           />

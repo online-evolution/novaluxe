@@ -20,8 +20,14 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   cacheComponents: true,
   images: {
-    // 90 voor grote foto's, zoals de salon in de opening.
-    qualities: [75, 90],
+    // AVIF waar de browser het kan (kleiner dan WebP), anders WebP.
+    formats: ["image/avif", "image/webp"],
+    // Een foto uit het beheer krijgt bij vervangen een nieuw adres, dus de
+    // verkleinde versies mogen lang bewaard blijven (31 dagen).
+    minimumCacheTTL: 2678400,
+    // 50 voor de vervaagde salonfoto achter het brons, 90 voor grote foto's
+    // zoals de salon in de opening, 75 voor de rest.
+    qualities: [50, 75, 90],
     // Foto's uit het beheer staan in Vercel Blob (src/server/storage).
     remotePatterns: [
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com", port: "", pathname: "/fotos/**", search: "" },

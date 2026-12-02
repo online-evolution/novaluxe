@@ -6,7 +6,6 @@ import { Allura, Bodoni_Moda, Familjen_Grotesk } from "next/font/google";
  */
 export const familjen = Familjen_Grotesk({
   subsets: ["latin"],
-  style: ["normal", "italic"],
   variable: "--font-familjen",
   display: "swap",
 });
@@ -18,5 +17,8 @@ export const bodoni = Bodoni_Moda({
   display: "swap",
 });
 
-/** Geschreven letter voor de quote van Jessie. Niet voor koppen of lopende tekst. */
-export const scriptFont = Allura({ weight: "400", subsets: ["latin"], display: "swap" });
+/**
+ * Geschreven letter voor de quote van Jessie. Niet voor koppen of lopende tekst.
+ * Niet voorladen: de quote staat lager op de pagina en mag de opening niet ophouden.
+ */
+export const scriptFont = Allura({ weight: "400", subsets: ["latin"], display: "swap", preload: false });
