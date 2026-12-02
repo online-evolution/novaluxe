@@ -14,9 +14,10 @@ import { deliverPendingMail } from "@/server/mail/service";
  * op, dan ligt de site plat tot de 1e van de maand (zo ging het bij
  * Den Heijer in november 2026).
  *
- * Met CRON_SECRET in Vercel stuurt Vercel dat mee en is dit adres alleen
- * voor Vercel. Zonder CRON_SECRET kan iedereen het aanroepen; dat start dan
- * hooguit één ronde per vijf minuten.
+ * CRON_SECRET staat in Vercel (sinds 2026-12-02): Vercel stuurt het mee, en
+ * zonder dat geheim krijgt een aanroep een 401 zonder de database te raken.
+ * Lokaal is er geen geheim; dan start een aanroep hooguit één ronde per vijf
+ * minuten.
  */
 export const maxDuration = 60;
 

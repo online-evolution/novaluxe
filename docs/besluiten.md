@@ -309,5 +309,6 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
   - Domein: `www.nova-luxe.nl` (sinds 2026-12-02; `nova-luxe.nl` stuurt door naar www). `SITE_URL` staat in Vercel (alleen productie) op `https://www.nova-luxe.nl`.
   - Het oude adres `novaluxe-seven.vercel.app` stuurt door naar het domein (next.config.ts), behalve `/api`.
   - Productie mag in Google; previews van Vercel staan op noindex (src/app/layout.tsx).
+  - `CRON_SECRET` staat in Vercel (productie, sensitive, sinds 2026-12-02): alleen Vercel kan `/api/cron/agenda` starten, zodat niemand anders de database wakker kan houden.
 
 - **Vercel Pro** (sinds 2026-11-09): commercieel gebruik is toegestaan, en de vaste taak `/api/cron/agenda` draait elk uur (vaker houdt de Neon-database wakker).
