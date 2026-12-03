@@ -19,7 +19,7 @@ async function Account() {
     <div className="max-w-md">
       <h1 className="text-display-m font-medium">Account</h1>
       <p className="mt-4 text-ink-soft">
-        Je bent ingelogd als <span className="text-ink">{admin.email}</span>.
+        Je bent ingelogd als <span className="text-ink [overflow-wrap:anywhere]">{admin.email}</span>.
       </p>
       <h2 className="mt-12 text-lede font-medium">Wachtwoord wijzigen</h2>
       <div className="mt-6">

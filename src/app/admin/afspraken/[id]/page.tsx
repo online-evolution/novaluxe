@@ -144,12 +144,12 @@ async function AppointmentDetail({ params, searchParams }: PageProps<"/admin/afs
         )}
         {appointment.nailArtRequested && (
           <Detail label="Nail art" wide>
-            <span className="whitespace-pre-line">{appointment.nailArtDescription ?? "Geen omschrijving"}</span>
+            <span className="whitespace-pre-line [overflow-wrap:anywhere]">{appointment.nailArtDescription ?? "Geen omschrijving"}</span>
           </Detail>
         )}
         {appointment.customerNotes && (
           <Detail label="Opmerking van de klant" wide>
-            <span className="whitespace-pre-line">{appointment.customerNotes}</span>
+            <span className="whitespace-pre-line [overflow-wrap:anywhere]">{appointment.customerNotes}</span>
           </Detail>
         )}
         <Detail label="Herkomst">

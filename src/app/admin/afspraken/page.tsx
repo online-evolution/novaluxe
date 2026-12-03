@@ -66,7 +66,7 @@ async function AppointmentsView({ searchParams }: Pick<PageProps<"/admin/afsprak
             key={key}
             href={(key === "aanvragen" ? "/admin/afspraken" : `/admin/afspraken?weergave=${key}`) as Route}
             aria-current={key === view ? "page" : undefined}
-            className="rounded-full px-5 py-2.5 font-medium text-ink-soft transition-colors duration-(--duration-quick) hover:text-ink aria-[current=page]:bg-cream aria-[current=page]:text-ink aria-[current=page]:shadow-[0_6px_16px_-10px_rgb(51_44_37/0.5)]"
+            className="rounded-full px-3.5 py-2.5 font-medium text-ink-soft sm:px-5 transition-colors duration-(--duration-quick) hover:text-ink aria-[current=page]:bg-cream aria-[current=page]:text-ink aria-[current=page]:shadow-[0_6px_16px_-10px_rgb(51_44_37/0.5)]"
           >
             {views[key].label}
           </Link>

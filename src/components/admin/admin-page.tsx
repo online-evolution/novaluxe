@@ -14,7 +14,7 @@ export function AdminPageHeader({
   return (
     <header className="max-w-2xl">
       {back && (
-        <Link href={back.href} className="text-small text-ink-soft hover:text-ink">
+        <Link href={back.href} className="-my-3 inline-flex min-h-11 items-center text-small text-ink-soft hover:text-ink">
           ← {back.label}
         </Link>
       )}

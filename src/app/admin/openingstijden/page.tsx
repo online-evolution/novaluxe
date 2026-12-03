@@ -78,7 +78,7 @@ async function Editors() {
                         type="checkbox"
                         name={`d${weekday}.open`}
                         defaultChecked={ranges.length > 0}
-                        className="size-5 accent-ink"
+                        className="size-5 shrink-0 accent-ink"
                       />
                       {name} open
                     </label>
@@ -159,11 +159,11 @@ async function Editors() {
               <legend className="field-label">Wat geldt er?</legend>
               <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                 <label className="flex items-center gap-2">
-                  <input type="radio" name="kind" value="closed" defaultChecked className="size-5 accent-ink" />
+                  <input type="radio" name="kind" value="closed" defaultChecked className="size-5 shrink-0 accent-ink" />
                   Hele dag dicht
                 </label>
                 <label className="flex items-center gap-2">
-                  <input type="radio" name="kind" value="custom_hours" className="size-5 accent-ink" />
+                  <input type="radio" name="kind" value="custom_hours" className="size-5 shrink-0 accent-ink" />
                   Andere tijden
                 </label>
               </div>

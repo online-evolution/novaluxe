@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { after } from "next/server";
 import { Suspense } from "react";
+import { AdminNavLinks, type AdminNavItem } from "@/components/admin/admin-nav-links";
 import { countOpenRequests } from "@/server/admin/appointments";
 import { getCurrentAdmin } from "@/server/auth/session";
 import { countDrifts, syncCalendarIfStale } from "@/server/calendar/sync";
@@ -70,42 +70,25 @@ async function AdminNav() {
   after(() => syncCalendarIfStale().catch(() => undefined));
   after(() => deliverPendingMail().catch(() => undefined));
 
+  const counts: Partial<Record<(typeof menu)[number]["href"], Omit<AdminNavItem, "href" | "label">>> = {
+    "/admin/afspraken": { count: openRequests, countLabel: openRequests === 1 ? "nieuwe aanvraag" : "nieuwe aanvragen" },
+    "/admin/berichten": { count: unreadMessages, countLabel: unreadMessages === 1 ? "nieuw bericht" : "nieuwe berichten" },
+    "/admin/icloud": { count: drifts, countLabel: drifts === 1 ? "afwijking in de agenda" : "afwijkingen in de agenda" },
+    "/admin/email": { count: failedMails, countLabel: failedMails === 1 ? "mail niet gelukt" : "mails niet gelukt", alert: true },
+  };
+
   return (
-    <nav aria-label="Beheermenu" className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-small">
-      {menu.map((item) => (
-        <Link key={item.href} href={item.href} className="font-medium hover:text-bronze-deep">
-          {item.label}
-          {item.href === "/admin/afspraken" && openRequests > 0 && (
-            <span className="ml-1.5 figures text-bronze-deep">
-              ({openRequests}
-              <span className="sr-only"> {openRequests === 1 ? "nieuwe aanvraag" : "nieuwe aanvragen"}</span>)
-            </span>
-          )}
-          {item.href === "/admin/icloud" && drifts > 0 && (
-            <span className="ml-1.5 figures text-bronze-deep">
-              ({drifts}
-              <span className="sr-only"> {drifts === 1 ? "afwijking in de agenda" : "afwijkingen in de agenda"}</span>)
-            </span>
-          )}
-          {item.href === "/admin/email" && failedMails > 0 && (
-            <span className="ml-1.5 figures text-alert">
-              ({failedMails}
-              <span className="sr-only"> {failedMails === 1 ? "mail niet gelukt" : "mails niet gelukt"}</span>)
-            </span>
-          )}
-          {item.href === "/admin/berichten" && unreadMessages > 0 && (
-            <span className="ml-1.5 figures text-bronze-deep">
-              ({unreadMessages}
-              <span className="sr-only"> {unreadMessages === 1 ? "nieuw bericht" : "nieuwe berichten"}</span>)
-            </span>
-          )}
-        </Link>
-      ))}
-      <form action={logout}>
-        <button type="submit" className="text-ink-soft underline underline-offset-4 hover:text-ink">
-          Uitloggen
-        </button>
-      </form>
+    <nav aria-label="Beheermenu" className="w-full md:w-auto">
+      <AdminNavLinks items={menu.map((item) => ({ ...item, ...counts[item.href] }))}>
+        <form action={logout}>
+          <button
+            type="submit"
+            className="inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-small font-medium whitespace-nowrap text-ink-soft transition-colors duration-(--duration-quick) hover:border-ink hover:text-ink"
+          >
+            Uitloggen
+          </button>
+        </form>
+      </AdminNavLinks>
     </nav>
   );
 }

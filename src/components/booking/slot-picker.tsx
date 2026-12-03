@@ -45,15 +45,15 @@ export function SlotPicker({
         <p role="alert" className="form-message text-alert md:col-span-2">{notice}</p>
       )}
       <div>
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-center justify-between gap-4">
           <p className="font-medium first-letter:uppercase" aria-live="polite">{month?.label}</p>
-          <div className="flex gap-4 text-small">
-            <button type="button" disabled={monthIndex === 0} onClick={() => setMonthIndex((i) => i - 1)} className="underline underline-offset-4 disabled:no-underline disabled:opacity-40">
-              Vorige maand
-            </button>
-            <button type="button" disabled={monthIndex >= months.length - 1} onClick={() => setMonthIndex((i) => i + 1)} className="underline underline-offset-4 disabled:no-underline disabled:opacity-40">
-              Volgende maand
-            </button>
+          <div className="flex gap-2">
+            <MonthButton label="Vorige maand" disabled={monthIndex === 0} onClick={() => setMonthIndex((i) => i - 1)}>
+              ←
+            </MonthButton>
+            <MonthButton label="Volgende maand" disabled={monthIndex >= months.length - 1} onClick={() => setMonthIndex((i) => i + 1)}>
+              →
+            </MonthButton>
           </div>
         </div>
         {month && (
@@ -101,9 +101,41 @@ export function SlotPicker({
         ) : (
           <p className="text-ink-soft">Kies een dag in de kalender. Je ziet daarna welke tijden er voor jouw behandeling vrij zijn.</p>
         )}
-        <div className="mt-8">{children}</div>
+        {/* Op de telefoon blijft de knop naar de volgende stap onderin staan zodra er een tijd is gekozen:
+            de lijst met tijden kan lang zijn. */}
+        {children && (
+          <div
+            className={`mt-8 ${start ? "sticky bottom-0 z-10 -mx-2 bg-cream/95 px-2 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm md:static md:mx-0 md:bg-transparent md:p-0 md:backdrop-blur-none" : ""}`}
+          >
+            {children}
+          </div>
+        )}
       </div>
     </div>
+  );
+}
+
+function MonthButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-11 place-items-center rounded-full border border-line-strong transition-colors duration-(--duration-quick) hover:border-gold disabled:opacity-40 disabled:hover:border-line-strong"
+    >
+      <span aria-hidden="true">{children}</span>
+    </button>
   );
 }
 

@@ -42,7 +42,7 @@ async function TreatmentEditor({ params }: { params: Promise<{ slug: string }> }
             type="checkbox"
             name="active"
             defaultChecked={treatment.active}
-            className="size-5 accent-ink"
+            className="size-5 shrink-0 accent-ink"
           />
           Deze behandeling staat op de website
         </label>
@@ -101,7 +101,7 @@ async function TreatmentEditor({ params }: { params: Promise<{ slug: string }> }
                     name={`${variant.id}.active`}
                     defaultChecked={variant.active}
                     aria-label={`${label} aan`}
-                    className="mt-2 size-5 accent-ink sm:mt-0"
+                    className="mt-2 size-5 shrink-0 accent-ink sm:mt-0"
                   />
                 </label>
               </li>

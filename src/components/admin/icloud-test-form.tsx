@@ -47,7 +47,7 @@ export function IcloudTestForm() {
           />
         </div>
         <label className="flex items-center gap-3 text-small">
-          <input type="checkbox" name="alleenLezen" value="ja" className="size-5 accent-bronze-deep" />
+          <input type="checkbox" name="alleenLezen" value="ja" className="size-5 shrink-0 accent-bronze-deep" />
           Alleen lezen (geen testafspraken maken)
         </label>
         {state.error && (

@@ -58,7 +58,7 @@ async function TreatmentList() {
       ))}
 
       <AdminSection title="Extra opties" intro="Nail art en verwijderen vóór een nieuwe set.">
-        <Link href="/admin/behandelingen/opties" className="font-medium underline underline-offset-4">
+        <Link href="/admin/behandelingen/opties" className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
           Extra opties aanpassen
         </Link>
       </AdminSection>

@@ -55,7 +55,7 @@ export function ReleaseSection({
                     {formatMoment(release.createdAt)}
                   </p>
                   {release.colourNotes && (
-                    <p className="mt-1 whitespace-pre-line text-small">{release.colourNotes}</p>
+                    <p className="mt-1 whitespace-pre-line text-small [overflow-wrap:anywhere]">{release.colourNotes}</p>
                   )}
                   {linked && (
                     <Link

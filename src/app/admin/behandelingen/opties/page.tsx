@@ -82,7 +82,7 @@ async function OptionsEditor() {
                     type="checkbox"
                     name={`${option.id}.confirmed`}
                     defaultChecked={option.priceConfirmed}
-                    className="mt-1 size-5 accent-ink"
+                    className="mt-1 size-5 shrink-0 accent-ink"
                   />
                   <span>
                     Deze prijs klopt en mag op de website staan
@@ -100,7 +100,7 @@ async function OptionsEditor() {
                   type="checkbox"
                   name={`${option.id}.active`}
                   defaultChecked={option.active}
-                  className="size-5 accent-ink"
+                  className="size-5 shrink-0 accent-ink"
                 />
                 Deze optie is te kiezen
               </label>

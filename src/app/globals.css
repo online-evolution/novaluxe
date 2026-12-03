@@ -23,6 +23,8 @@
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
+    /* Een lang e-mailadres of woord breekt af in plaats van de pagina te verbreden. */
+    overflow-wrap: break-word;
   }
 
   /* Goud: zichtbaar op elke achtergrond (ivoor was onzichtbaar op de ivoren blokken). */

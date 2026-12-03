@@ -192,7 +192,7 @@ function GalleryList({ items, empty }: { items: GalleryRow[]; empty: string }) {
                 <div className="grid gap-6 sm:grid-cols-2">
                   <CommonFields scope={item.id} caption={item.caption} alt={item.alt} focus={item.focus} category={item.category} />
                   <label className="flex items-center gap-3 sm:col-span-2">
-                    <input type="checkbox" name="published" defaultChecked={item.published} className="size-5 accent-ink" />
+                    <input type="checkbox" name="published" defaultChecked={item.published} className="size-5 shrink-0 accent-ink" />
                     Tonen op de website
                   </label>
                 </div>
@@ -266,7 +266,7 @@ function FocusField({ value = "center" }: { value?: PhotoFocus }) {
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         {Object.entries(focusLabels).map(([focus, label]) => (
           <label key={focus} className="flex items-center gap-2">
-            <input type="radio" name="focus" value={focus} defaultChecked={focus === value} className="size-5 accent-ink" />
+            <input type="radio" name="focus" value={focus} defaultChecked={focus === value} className="size-5 shrink-0 accent-ink" />
             {label}
           </label>
         ))}

@@ -79,7 +79,7 @@ export function ActionForm({
           disabled={busy}
           className={
             quiet
-              ? "text-small text-ink-soft underline underline-offset-4 hover:text-alert disabled:opacity-60"
+              ? "inline-flex min-h-11 items-center text-small text-ink-soft underline underline-offset-4 hover:text-alert disabled:opacity-60"
               : `${actionClass("primary")} disabled:opacity-60`
           }
         >

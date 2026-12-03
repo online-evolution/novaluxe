@@ -96,7 +96,7 @@ async function SettingsEditor() {
               type="checkbox"
               name="mustFinishBeforeClosing"
               defaultChecked={settings.mustFinishBeforeClosing}
-              className="mt-1 size-5 accent-ink"
+              className="mt-1 size-5 shrink-0 accent-ink"
             />
             <span>
               <span className="font-medium">Behandeling moet klaar zijn vóór sluitingstijd</span>

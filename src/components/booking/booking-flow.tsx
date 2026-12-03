@@ -489,6 +489,10 @@ const stepTitles: Record<Step, string> = {
   controle: "Controleer je aanvraag",
 };
 
+/** Keuzekaart met rondje: op de telefoon de prijs onder de naam, breder ernaast. */
+const radioCardLayout =
+  "flex cursor-pointer flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4";
+
 /** Keuzekaart: bij aanwijzen een gouden rand, gekozen goud omlijnd op ivoor. */
 function choiceClass(selected: boolean) {
   return `block w-full border bg-cream px-5 py-4 text-left transition-[border-color,box-shadow,background-color] duration-(--duration-quick) hover:border-gold hover:shadow-[0_0_0_1px_var(--color-gold)] ${
@@ -516,7 +520,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   return (
     <div className="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3 sm:grid-cols-[9rem_1fr]">
       <dt className="text-small text-ink-soft">{label}</dt>
-      <dd className="min-w-0">{children}</dd>
+      <dd className="min-w-0 [overflow-wrap:anywhere]">{children}</dd>
     </div>
   );
 }
@@ -540,7 +544,7 @@ function Summary(props: {
     props.start ? timeOf(props.start) : null,
   ].filter(Boolean);
   return (
-    <p className="figures mt-4 bg-ivory px-4 py-3 text-small">
+    <p className="figures mt-4 bg-ivory px-4 py-3 text-small [overflow-wrap:anywhere]">
       <span className="sr-only">Je keuze tot nu toe: </span>
       {parts.join(" · ")}
     </p>
@@ -579,12 +583,12 @@ function OptionsStep(props: {
               {labels.map((item) => {
                 const prices = variants.filter((variant) => variant.label === item);
                 return (
-                  <label key={item} className={`${choiceClass(label === item)} flex cursor-pointer items-baseline justify-between gap-4`}>
+                  <label key={item} className={`${choiceClass(label === item)} ${radioCardLayout}`}>
                     <span className="flex items-center gap-3">
-                      <input type="radio" name="afwerking" checked={label === item} onChange={() => { setLabel(item); update({ variantId: null, optionIds: [], date: null, start: null }); }} className="size-5 accent-bronze-deep" />
+                      <input type="radio" name="afwerking" checked={label === item} onChange={() => { setLabel(item); update({ variantId: null, optionIds: [], date: null, start: null }); }} className="size-5 shrink-0 accent-bronze-deep" />
                       {item}
                     </span>
-                    <span className="figures text-small text-ink-soft">
+                    <span className="figures pl-8 text-small text-ink-soft sm:pl-0">
                       {prices.map((variant) => `${kindLabels[variant.kind]} ${formatEuro(variant.priceCents!)}`).join(" · ")}
                     </span>
                   </label>
@@ -598,7 +602,7 @@ function OptionsStep(props: {
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {kinds.map((variant) => (
                   <label key={variant.id} className={`${choiceClass(choice.variantId === variant.id)} flex cursor-pointer items-center gap-3`}>
-                    <input type="radio" name="soort" checked={choice.variantId === variant.id} onChange={() => pickVariant(variant)} className="size-5 accent-bronze-deep" />
+                    <input type="radio" name="soort" checked={choice.variantId === variant.id} onChange={() => pickVariant(variant)} className="size-5 shrink-0 accent-bronze-deep" />
                     <span>
                       {kindLabels[variant.kind]}
                       <span className="figures block text-small text-ink-soft">
@@ -617,12 +621,12 @@ function OptionsStep(props: {
             <legend className="field-label">Kies wat je wilt</legend>
             <div className="mt-3 grid gap-2">
               {variants.map((variant) => (
-                <label key={variant.id} className={`${choiceClass(choice.variantId === variant.id)} flex cursor-pointer items-baseline justify-between gap-4`}>
+                <label key={variant.id} className={`${choiceClass(choice.variantId === variant.id)} ${radioCardLayout}`}>
                   <span className="flex items-center gap-3">
-                    <input type="radio" name="variant" checked={choice.variantId === variant.id} onChange={() => pickVariant(variant)} className="size-5 accent-bronze-deep" />
+                    <input type="radio" name="variant" checked={choice.variantId === variant.id} onChange={() => pickVariant(variant)} className="size-5 shrink-0 accent-bronze-deep" />
                     {variant.label}
                   </span>
-                  <span className="figures text-small text-ink-soft">
+                  <span className="figures pl-8 text-small text-ink-soft sm:pl-0">
                     {formatEuro(variant.priceCents!)} · {variant.durationMinutes} min
                   </span>
                 </label>
@@ -644,7 +648,7 @@ function OptionsStep(props: {
                 start: null,
               })
             }
-            className="mt-1 size-5 accent-bronze-deep"
+            className="mt-1 size-5 shrink-0 accent-bronze-deep"
           />
           <span>
             {removal.name}
@@ -662,7 +666,7 @@ function OptionsStep(props: {
           <div className="mt-3 flex gap-6">
             {[false, true].map((value) => (
               <label key={String(value)} className="flex items-center gap-2">
-                <input type="radio" name="nailart" checked={choice.nailArt === value} onChange={() => update({ nailArt: value, date: null, start: null })} className="size-5 accent-bronze-deep" />
+                <input type="radio" name="nailart" checked={choice.nailArt === value} onChange={() => update({ nailArt: value, date: null, start: null })} className="size-5 shrink-0 accent-bronze-deep" />
                 {value ? "Ja" : "Nee"}
               </label>
             ))}

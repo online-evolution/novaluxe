@@ -50,7 +50,7 @@ async function MessageList() {
               </header>
               <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-small">
                 {message.email && (
-                  <a href={`mailto:${message.email}`} className="underline underline-offset-4 hover:text-bronze-deep">
+                  <a href={`mailto:${message.email}`} className="min-w-0 underline underline-offset-4 [overflow-wrap:anywhere] hover:text-bronze-deep">
                     {message.email}
                   </a>
                 )}
@@ -60,7 +60,7 @@ async function MessageList() {
                   </a>
                 )}
               </p>
-              <p className="mt-4 whitespace-pre-line">{message.message}</p>
+              <p className="mt-4 whitespace-pre-line [overflow-wrap:anywhere]">{message.message}</p>
               <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
                 <ActionForm
                   action={setMessageReadAction}

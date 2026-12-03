@@ -213,7 +213,7 @@ async function BusyCalendars() {
                   name="agenda"
                   value={choice.url}
                   defaultChecked={choice.busy}
-                  className="size-5 accent-bronze-deep"
+                  className="size-5 shrink-0 accent-bronze-deep"
                 />
                 {choice.name}
               </label>

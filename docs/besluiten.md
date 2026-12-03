@@ -322,7 +322,18 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
 - **Grootste beeld bovenaan (LCP):** de foto in de opening wordt vooraf geladen (`preload`; `priority` is verouderd in Next 16). De bronzen openingen hadden hun salonfoto op "lazy" staan, terwijl die op mobiel het grootste beeld is. Die laadt nu meteen, op kwaliteit 50: op 38% dekking in het brons zie je het verschil niet. Het logo in de kopregel laadt meteen (`loading="eager"`) maar zonder voorladen.
 - **Afbeeldingen:** AVIF waar de browser dat kan, anders WebP. De verkleinde versies blijven 31 dagen in de cache van Vercel (`minimumCacheTTL`). Dat kan veilig, want een vervangen foto krijgt een nieuw adres.
 - **Lettertypen:** de cursieve Familjen Grotesk werd op elke pagina geladen maar nergens gebruikt, en is weg. Allura (de quote van Jessie) wordt niet meer voorgeladen, omdat die quote lager op de pagina staat.
-- **Geen verspringing op /reserveren:** de wizard komt pas in de browser binnen. Zijn plek houdt al de hoogte van de eerste stap aan, zodat "Hulp nodig bij het kiezen" niet meer verschuift.
+- **Geen verspringing op /reserveren (performance):** de wizard komt pas in de browser binnen. Zijn plek houdt al de hoogte van de eerste stap aan, zodat "Hulp nodig bij het kiezen" niet meer verschuift.
+
+## Responsive (Fase 19)
+
+- **Getest op 2026-12-03** op 320, 375, 390, 430, 768, 1024, 1280, 1440 en 1920 px. Alle openbare pagina's en alle beheerpagina's zijn automatisch gecontroleerd op horizontale overloop, elementen buiten beeld, tikvlakken onder 24 px en tekst onder 12 px. Daarna zijn de homepage, de prijslijsten, de wizard (alle stappen) en het beheer met de hand nagekeken op telefoon, tablet en desktop.
+- **Beheermenu:** knoppen van 40 px hoog in plaats van kleine tekstlinks, met de huidige pagina in donker. Op de telefoon staan ze in één rij die je opzij veegt, en de huidige pagina schuift vanzelf naar het midden (src/components/admin/admin-nav-links.tsx). Vanaf tablet lopen de knoppen door op de volgende regel. Het aantal nieuwe aanvragen, berichten en dergelijke staat als gouden bolletje in de knop; een mail die niet is verstuurd als rood bolletje.
+- **Wizard op de telefoon:**
+  - Bij "Kies je afwerking" staat de prijs onder de naam.
+  - Vorige/volgende maand zijn ronde pijlknoppen.
+  - Na het kiezen van een tijd blijft "Verder naar je gegevens" onderin het scherm staan, omdat de lijst met tijden lang kan zijn.
+- **Lange e-mailadressen en woorden** breken af in plaats van de pagina breder te maken: in de controlestap, in het beheer en standaard op `body` (`overflow-wrap: break-word`).
+- **Tikvlakken in het beheer:** terug-links, stille knoppen ("Verwijderen") en de tabbladen bij Afspraken zijn minstens 44 px hoog of passen op 320 px. Vinkjes en rondjes worden niet meer smaller geperst (`shrink-0`).
 
 ## Infrastructuur
 
