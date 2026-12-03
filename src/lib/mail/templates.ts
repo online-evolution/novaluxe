@@ -169,7 +169,9 @@ function render({
 
   if (signature) {
     textParts.push(`Groetjes,\n${site.owner}\n${site.name}`);
-    textParts.push(`${addressLine}\n${site.phone.display}\nInstagram ${site.instagram.handle}`);
+    textParts.push(
+      `${addressLine}\n${site.phone.display}\nInstagram ${site.instagram.handle}\nTikTok ${site.tiktok.handle}`,
+    );
     htmlParts.push(
       `<p style="margin:28px 0 0">Groetjes,<br><span style="font-family:${displayFont};font-size:24px;line-height:1.4">${escapeHtml(site.owner)}</span></p>`,
     );
@@ -184,7 +186,8 @@ function render({
     ? `<tr><td align="center" style="padding:28px 24px 0;font-family:${font};font-size:13px;line-height:1.7;color:${colors.soft}">
 <strong style="color:${colors.ink}">${escapeHtml(site.name)}</strong><br>
 ${escapeHtml(addressLine)}<br>
-<a href="${escapeHtml(site.phone.href)}" style="${link}">${escapeHtml(site.phone.display)}</a> · <a href="${escapeHtml(site.instagram.href)}" style="${link}">Instagram ${escapeHtml(site.instagram.handle)}</a>
+<a href="${escapeHtml(site.phone.href)}" style="${link}">${escapeHtml(site.phone.display)}</a><br>
+<a href="${escapeHtml(site.instagram.href)}" style="${link}">Instagram ${escapeHtml(site.instagram.handle)}</a> · <a href="${escapeHtml(site.tiktok.href)}" style="${link}">TikTok ${escapeHtml(site.tiktok.handle)}</a>
 </td></tr>`
     : "";
 
