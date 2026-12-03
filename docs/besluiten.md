@@ -335,6 +335,23 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
 - **Lange e-mailadressen en woorden** breken af in plaats van de pagina breder te maken: in de controlestap, in het beheer en standaard op `body` (`overflow-wrap: break-word`).
 - **Tikvlakken in het beheer:** terug-links, stille knoppen ("Verwijderen") en de tabbladen bij Afspraken zijn minstens 44 px hoog of passen op 320 px. Vinkjes en rondjes worden niet meer smaller geperst (`shrink-0`).
 
+## Productieklaar (Fase 20)
+
+- **Foutpagina's in gewone taal:**
+  - Een onbekend adres geeft een echte 404 met de gewone kop en voet van de site, plus knoppen naar Afspraak maken en de homepage (src/app/not-found.tsx).
+  - Een onverwachte fout (bijvoorbeeld de database even onbereikbaar) toont "Er ging even iets mis" met Opnieuw proberen. Op de site ook het telefoonnummer; in het beheer de geruststelling dat niets verloren is (`error.tsx` in `(site)` en `admin`).
+  - Als zelfs de opmaak niet laadt, vangt src/app/global-error.tsx het op, met eigen eenvoudige opmaak.
+  - Bezoekers zien nooit de technische melding; in de browser wordt alleen de `digest` gelogd, de echte fout staat in de logs van Vercel.
+- **Beveiligingsheaders** op elke pagina (next.config.ts): `nosniff`, `Referrer-Policy`, geen frames van andere sites (`X-Frame-Options` en `frame-ancestors`), formulieren alleen naar de eigen site, en camera, microfoon, locatie en betalen uit. HSTS zet Vercel zelf.
+  - Geen volledige script-CSP: die vraagt een nonce per verzoek en maakt de vooraf gebouwde pagina's dynamisch (trager, en meer databaseverkeer).
+- **Controle bij oplevering:**
+  - Alle serveracties in het beheer controleren zelf of er een beheerder is ingelogd (`requireAdmin`). Openbaar zijn alleen contact, afspraak aanvragen, plaatsing aanvragen, inloggen en uitloggen; die valideren hun invoer en hebben een honeypot of rate limit.
+  - `/api/beschikbaarheid` is openbaar en alleen-lezen.
+  - `/api/cron/agenda` vraagt `CRON_SECRET`.
+  - Geen geheimen in browsercode: alle sleutels staan in Vercel en worden alleen op de server gelezen.
+- **Neon-verbruik:** op 2026-12-03 ongeveer 30 van de 100 gratis CU-uren per maand (geschat uit de eerste dagen), met de taak van elk uur.
+- **`.env.example`** bevat alle variabelen die de code gebruikt, met uitleg. De ongebruikte component `PageStub` is weg.
+
 ## Infrastructuur
 
 - **Vercel-project:** `novaluxe` (`prj_fDPRn3wbSlpEiL78kBJpNWO7vVHw`).
