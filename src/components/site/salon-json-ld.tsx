@@ -5,7 +5,7 @@ import { getWeeklyHours } from "@/server/schedule";
 
 /*
  * Structured data voor zoekmachines (schema.org BeautySalon): naam, adres,
- * telefoon, openingstijden en Instagram/Facebook. Alleen gegevens die ook op
+ * telefoon, openingstijden en Instagram, Facebook en TikTok. Alleen gegevens die ook op
  * de site staan; de openingstijden komen uit het beheer, net als in de footer.
  * Geen prijsklasse of reviews: die hebben we niet.
  */
@@ -57,7 +57,7 @@ export async function SalonJsonLd() {
           closes: range.closesAt,
         })),
     ),
-    sameAs: [site.instagram.href, site.facebook.href],
+    sameAs: [site.instagram.href, site.facebook.href, site.tiktok.href],
   };
 
   return (

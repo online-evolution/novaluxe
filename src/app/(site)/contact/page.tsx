@@ -34,6 +34,7 @@ const channels: { icon: IconName; label: string; value: string; href: string; ex
   { icon: "phone", label: "Bellen", value: site.phone.display, href: site.phone.href, external: false },
   { icon: "instagram", label: "Instagram", value: site.instagram.handle, href: site.instagram.href, external: true },
   { icon: "facebook", label: "Facebook", value: site.name, href: site.facebook.href, external: true },
+  { icon: "tiktok", label: "TikTok", value: site.tiktok.handle, href: site.tiktok.href, external: true },
 ];
 
 /*
@@ -77,7 +78,7 @@ export default async function ContactPage() {
         </address>
 
         <h3 className="mt-14 text-display-s font-semibold">Bel of stuur een bericht</h3>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {channels.map((channel) => (
             <li key={channel.label}>
               <a

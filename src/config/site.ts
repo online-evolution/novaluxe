@@ -31,6 +31,10 @@ export const site = {
   facebook: {
     href: "https://www.facebook.com/bynovaluxe/",
   },
+  tiktok: {
+    handle: "@bynovaluxe",
+    href: "https://www.tiktok.com/@bynovaluxe",
+  },
   kvk: "93396007",
   maker: {
     name: "The Online Evolution",

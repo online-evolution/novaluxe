@@ -39,12 +39,15 @@ export async function SiteFooter() {
               <BigLink href={bookingHref} size="md">
                 Afspraak maken
               </BigLink>
-              <SocialLink
-                href={site.instagram.href}
-                label={`${site.name} op Instagram (${site.instagram.handle})`}
-                icon="instagram"
-              />
-              <SocialLink href={site.facebook.href} label={`${site.name} op Facebook`} icon="facebook" />
+              <div className="flex items-center gap-3">
+                <SocialLink
+                  href={site.instagram.href}
+                  label={`${site.name} op Instagram (${site.instagram.handle})`}
+                  icon="instagram"
+                />
+                <SocialLink href={site.facebook.href} label={`${site.name} op Facebook`} icon="facebook" />
+                <SocialLink href={site.tiktok.href} label={`${site.name} op TikTok (${site.tiktok.handle})`} icon="tiktok" />
+              </div>
             </div>
           </div>
 

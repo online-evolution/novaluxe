@@ -137,14 +137,18 @@ function Menu({ pathname }: { pathname: string | null }) {
               </li>
             </ul>
 
-            <div className="mt-auto flex items-center gap-3 pt-10">
+            {/* Past het niet op één regel (smaller dan ongeveer 420 px), dan staan de ronde knoppen onder de afspraakknop. */}
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
               {!onBookingPage && (
-                <BigLink href={bookingHref} onClick={closeMenu} className="flex-1">
+                <BigLink href={bookingHref} onClick={closeMenu} className="grow basis-52">
                   Afspraak maken
                 </BigLink>
               )}
-              <SocialButton href={site.instagram.href} label={`${site.name} op Instagram (${site.instagram.handle})`} icon="instagram" />
-              <SocialButton href={site.facebook.href} label={`${site.name} op Facebook`} icon="facebook" />
+              <div className="flex items-center gap-3">
+                <SocialButton href={site.instagram.href} label={`${site.name} op Instagram (${site.instagram.handle})`} icon="instagram" />
+                <SocialButton href={site.facebook.href} label={`${site.name} op Facebook`} icon="facebook" />
+                <SocialButton href={site.tiktok.href} label={`${site.name} op TikTok (${site.tiktok.handle})`} icon="tiktok" />
+              </div>
             </div>
           </div>
         </div>
