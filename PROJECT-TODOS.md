@@ -18,6 +18,7 @@ Alleen punten die nog echt open staan. Besluiten staan in `docs/besluiten.md`.
 
 - [ ] **Prijslijst-afbeelding** aanleveren, voor het kalibreren van de kleuren.
 - [ ] **Foto's plaatsen** in het beheer onder Foto's: werk, voor en na, en de vaste plekken (shotcodes). Alleen met toestemming van herkenbare klanten.
+- [ ] **Google Bedrijfsprofiel** voor de salon aanmaken of claimen (business.google.com), met adres, openingstijden, telefoon en de website. Belangrijk voor zoeken op "nagels Kijkduin" en in Google Maps. Jessie doet de verificatie (per post of video).
 - [ ] **Nieuwe fotografie** van Jessie en de salon (gepland deze week). Zie `PHOTO-SHOTLIST.md`.
 
 ## Techniek en infrastructuur
