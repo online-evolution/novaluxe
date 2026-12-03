@@ -346,7 +346,7 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
   - Geen volledige script-CSP: die vraagt een nonce per verzoek en maakt de vooraf gebouwde pagina's dynamisch (trager, en meer databaseverkeer).
 - **Controle bij oplevering:**
   - Alle serveracties in het beheer controleren zelf of er een beheerder is ingelogd (`requireAdmin`). Openbaar zijn alleen contact, afspraak aanvragen, plaatsing aanvragen, inloggen en uitloggen; die valideren hun invoer en hebben een honeypot of rate limit.
-  - `/api/beschikbaarheid` is openbaar en alleen-lezen.
+  - `/api/beschikbaarheid` is openbaar en alleen-lezen. Hij leest wel de database, dus de Vercel Firewall laat per IP-adres maximaal 60 aanvragen per minuut door; daarboven volgt een 429 (regel "Beschikbaarheid: max 60 per minuut per IP", sinds 2026-12-03). De wizard vraagt de tijden alleen op bij de stap Moment of na een andere keuze, dus een bezoeker komt daar niet in de buurt. Aanpassen kan in het Vercel-dashboard onder Firewall, of met `vercel firewall rules`.
   - `/api/cron/agenda` vraagt `CRON_SECRET`.
   - Geen geheimen in browsercode: alle sleutels staan in Vercel en worden alleen op de server gelezen.
 - **Neon-verbruik:** op 2026-12-03 ongeveer 30 van de 100 gratis CU-uren per maand (geschat uit de eerste dagen), met de taak van elk uur.
