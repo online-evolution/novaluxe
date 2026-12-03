@@ -29,7 +29,7 @@ export const site = {
     href: "https://www.instagram.com/bynovaluxe/",
   },
   facebook: {
-    href: "https://www.facebook.com/profile.php?id=61564718295250",
+    href: "https://www.facebook.com/bynovaluxe/",
   },
   kvk: "93396007",
   maker: {
