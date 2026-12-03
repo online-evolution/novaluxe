@@ -23,5 +23,4 @@ Alleen punten die nog echt open staan. Besluiten staan in `docs/besluiten.md`.
 ## Techniek en infrastructuur
 
 - [ ] **Nail-artfoto's van klanten** (privé uploads): Vercel Blob kan ook privé opslaan en is al gekoppeld. Nog te bouwen, samen met de bewaartermijn. Tot die tijd beschrijft de klant het ontwerp in tekst.
-- [ ] **`BLOB_READ_WRITE_TOKEN` in Vercel als "sensitive" markeren** (Vercel meldt hem nu als leesbaar geheim).
 - [ ] **iCloud koppelen voor Jessie:** de koppeling staat klaar (Beheer → iCloud). Jessie maakt een app-specifiek wachtwoord en koppelt zelf. Daarna samen controleren dat de bezette tijden kloppen met haar iPhone.

@@ -265,7 +265,7 @@ Vastgestelde uitgangspunten voor de bouw. Hier staat alleen wat besloten is; ope
   - een foto met een korte zijde onder 600 px wordt geweigerd;
   - serveracties accepteren maximaal 4 MB (Vercel staat 4,5 MB per verzoek toe).
 - **Opslag** achter een kleine interface (`src/server/storage`):
-  - productie: **Vercel Blob**, store `novaluxe-fotos` in fra1, openbaar (de foto's staan toch op de website), via `BLOB_READ_WRITE_TOKEN`;
+  - productie: **Vercel Blob**, store `novaluxe-fotos` in fra1, openbaar (de foto's staan toch op de website), via `BLOB_READ_WRITE_TOKEN` (in Vercel als Secret sinds 2026-12-03, niet meer uit te lezen);
   - lokaal zonder token: `public/uploads` (niet in git);
   - in de database (`images`, `site_photos`, `gallery_items`) staan alleen de verwijzing en de afmetingen;
   - vervangen of verwijderen ruimt het oude bestand op.
